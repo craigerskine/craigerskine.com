@@ -135,17 +135,20 @@ date: 0018-01-01
       }
       .label { @apply select-none cursor-pointer [&:has(:disabled)]:cursor-not-allowed; }
       :checked + .label { @apply text-current; }
-      .input,.textarea { @apply text-xs uppercase placeholder:italic; }
+      .input,.textarea { @apply text-xs uppercase placeholder:italic disabled:bg-(--color-base-100)/70; }
       .textarea { @apply min-h-[calc(var(--size-field)*25.5)]; }
       .select {
-        @apply uppercase text-xs bg-gradient-to-b from-current/50 to-current/50 [background-size:.25rem_.25rem] [background-position:calc(100%-.75rem)_50%];
+        @apply uppercase text-xs bg-gradient-to-b from-current/50 to-current/50 [background-size:.25rem_.25rem] [background-position:calc(100%-.75rem)_50%] disabled:bg-(--color-base-100)/70;
         &::picker(select) {
-          @apply border-(--color-border) bg-(--color-base-200);
+          @apply border-(--color-border) bg-(--color-base-300);
+        }
+        &:is(:disabled) {
+          @apply text-(--color-base-content)/20 italic;
         }
       }
-      .checkbox { @apply [--size:calc(var(--size-field)*10)] border-(--color-border) bg-transparent text-(--color-base-content) [&:checked]:border-(--color-primary) before:delay-0 before:rotate-0 before:[clip-path:polygon(0_0,0%_100%,100%_100%)] before:bg-(--color-primary); }
-      .radio { @apply [--size:calc(var(--size-field)*10)] border-(--color-border) bg-transparent text-(--color-base-content) [&:checked]:border-(--color-primary) rounded-(--radius-field) before:rounded-(--radius-field) checked:border-current checked:before:bg-(--color-primary); }
-      .toggle { @apply [--size:calc(var(--size-field)*10)] border-(--color-border) bg-transparent text-(--color-base-content) transition-all [&:checked]:border-(--color-primary) checked:before:border-0 checked:before:bg-(--color-primary) [&[disabled]:not(:checked)]:before:border-0 [&[disabled]:not(:checked)]:before:bg-current [&[disabled]:not(:checked)]:before:opacity-50; }
+      .checkbox { @apply [--size:calc(var(--size-field)*10)] border-(--color-border) bg-(--color-base-100)/70 text-(--color-base-content) [&:checked]:border-(--color-primary) before:delay-0 before:rotate-0 before:[clip-path:polygon(0_0,0%_100%,100%_100%)] before:bg-(--color-primary); }
+      .radio { @apply [--size:calc(var(--size-field)*10)] border-(--color-border) bg-(--color-base-100)/70 text-(--color-base-content) [&:checked]:border-(--color-primary) rounded-(--radius-field) before:rounded-(--radius-field) checked:border-current checked:before:bg-(--color-primary); }
+      .toggle { @apply [--size:calc(var(--size-field)*10)] border-(--color-border) bg-(--color-base-100)/70 text-(--color-border) transition-all [&:checked]:border-(--color-primary) checked:before:border-0 checked:before:bg-(--color-primary) [&[disabled]:not(:checked)]:before:border-0 [&[disabled]:not(:checked)]:before:bg-current; }
       .checkbox-sm,.radio-sm,.toggle-sm { @apply [--size:calc(var(--size-field)*6)]; }
       .card {
         @apply grow flex;
@@ -154,7 +157,7 @@ date: 0018-01-01
         &:after { @apply border-t border-r top-0 right-0; }
       }
       .card-header {
-        @apply px-(--card-p) border-b border-(--color-border) min-h-[3.75rem] bg-(--color-base-200) shrink-0 grid grid-cols-[auto_auto] items-center justify-between;
+        @apply px-(--card-p) border-b border-(--color-border) min-h-[3.75rem] bg-(--color-base-300)/30 shrink-0 grid grid-cols-[auto_auto] items-center justify-between;
       }
       .card-body {
         @apply grow;
@@ -306,10 +309,56 @@ date: 0018-01-01
         </nav>
       </footer>
 
-      <div class="text-base-200 fixed inset-0 z-[-1]" aria-hidden="true">
-        <svg class="w-full h-full fill-current text-current pointer-events-none absolute inset-0" aria-hidden="true">
-          <defs><pattern id="pattern_grid" width="5" height="5" patternUnits="userSpaceOnUse" patternContentUnits="userSpaceOnUse" x="0" y="0"><circle id="pattern-circle" cx="1" cy="1" r="1"></circle></pattern></defs>
-          <rect width="100%" height="100%" strokewidth="0" fill="url(#pattern_grid)"></rect>
+      <div class="fixed inset-0 z-[-1]" aria-hidden="true">
+        <svg
+          x-data="{
+            seed: 1,
+            raf: null,
+            fps: 10,
+            init() {
+              if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+              const step = 1000 / this.fps
+              let last = 0
+              const loop = (t) => {
+                this.raf = requestAnimationFrame(loop)
+                if (t - last < step) return
+                last = t
+                this.seed = this.seed >= 200 ? 1 : this.seed + 1
+                this.$refs.turb.seed.baseVal = this.seed
+              }
+              this.raf = requestAnimationFrame(loop)
+            },
+            destroy() {
+              if (this.raf) cancelAnimationFrame(this.raf)
+            }
+          }"
+          class="h-full w-full bg-gradient-to-r from-black via-transparent to-black text-(--color-base-100) fill-current pointer-events-none absolute inset-0 [&>rect]:w-full [&>rect]:h-full"
+          aria-hidden="true"
+        >
+          <defs>
+            <pattern
+              id="bg-scanlines"
+              width="2"
+              height="4"
+              x="0"
+              y="0"
+              patternUnits="userSpaceOnUse"
+            >
+              <rect width="2" height="2" />
+            </pattern>
+            <filter id="bg-noise">
+              <feTurbulence
+                x-ref="turb"
+                type="fractalNoise"
+                stitchTiles="stitch"
+                baseFrequency=".65"
+                numOctaves="3"
+                seed="1"
+              />
+            </filter>
+          </defs>
+          <rect filter="url(#bg-noise)" opacity=".15" />
+          <rect fill="url(#bg-scanlines)" />
         </svg>
       </div>
 
