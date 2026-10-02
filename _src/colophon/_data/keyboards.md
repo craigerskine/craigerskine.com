@@ -110,7 +110,7 @@ hardware:
       - Hotswap
       - RGB
       - Brown
-    url: https://nuphy.com/collections/keyboards/products/air60
+    url: https://nuphy.com/products/air60
 
   - type: KB
     name: Candybar
@@ -271,7 +271,7 @@ hardware:
       - Low profile
       - PBT
       - Dye-sub
-    url: https://nuphy.com/collections/keycaps/products/maya-imprint
+    url: https://nuphy.com/products/maya-imprint
 
   - type: Caps
     name: NuPhy › nSA Shine-through
@@ -283,5 +283,11 @@ hardware:
     name: NuPhy › nSA Canopus Shine-through
     sub:
       - Low profile
-    url: https://nuphy.com/collections/keycaps/products/canopus-shine-through-nsa
+    url: https://nuphy.com/products/canopus-shine-through-nsa
+
+  - type: Caps
+    name: NuPhy › nSA Creative Engine
+    sub:
+      - Low profile
+    url: https://nuphy.com/products/creative-engine
 ---
