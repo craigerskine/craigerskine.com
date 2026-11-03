@@ -94,14 +94,14 @@ hardware:
     url: https://store.morgrie.com/
 
   - type: KB
-    name: NuPhy › Air60 v2
+    name: NuPhy › Air65 v3
     sub:
-      - 60%
+      - 65%
       - Hotswap
       - RGB
-      - White
-      - Aloe
-    url: https://nuphy.com/products/air60-v2
+      - Nova White
+      - Blush
+    url: https://nuphy.com/products/nuphy-air65-v3
 
   - type: KB
     name: NuPhy › Air60
