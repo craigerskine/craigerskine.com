@@ -14,20 +14,20 @@
 # 204x204 - box-sm
 # 204x280 - box-tl
 playing:
+  - title: 'The Legend of Zelda: Tears of the Kingdom'
+    sub: Switch 2
+    media: switch-2
+    url: https://amazon.com/dp/B0F66DXJNM?tag=qrayg-20
+
+  - title: 'The Legend of Zelda: Ocarina of Time'
+    sub: Switch 2
+    media: switch-2
+    url: https://amazon.com/dp/B0HJ6F7L6T?tag=qrayg-20
+
   - title: 'Monster Hunter: Wilds'
     sub: PS5
     media: ps5
     url: https://amazon.com/dp/B0DHX2V7TX?tag=qrayg-20
-
-  - title: 'Dragon Quest VII: Reimagined'
-    sub: Switch 2
-    media: switch-2
-    url: https://amazon.com/dp/B0FQWNGY9F?tag=qrayg-20
-
-  - title: 'Dragon Quest I & II: HD-2D Remake'
-    sub: Switch 2
-    media: switch-2
-    url: https://amazon.com/dp/B0F9ZT5MH9?tag=qrayg-20
 
 listening:
   - title: Solveig
